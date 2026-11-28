@@ -10,3 +10,9 @@ exec
 
 # All generated benchmark CSVs, images, and animations
 output/
+MacbookAirM5/output/
+GamingPC/output/
+HPC/output/
+.err
+.out
+

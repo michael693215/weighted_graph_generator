@@ -1,0 +1,12 @@
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+
+# Compiled C++ executables
+driver
+exec
+.DS_Store
+
+# All generated benchmark CSVs, images, and animations
+output/
