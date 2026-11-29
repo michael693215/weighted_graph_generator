@@ -2,6 +2,7 @@
 #define PARALLEL_DIJKSTRA_H
 
 #include "graph.hpp"
+#include "metrics.hpp"
 #include "serial_dijkstra.hpp"
 #include <cstdint>
 #include <string>
@@ -23,6 +24,7 @@ struct ParallelMetrics {
     std::uint64_t light_phases = 0;
     std::int64_t reachable_cells = 0;
     bool verified = false;
+    ResourceStats resource_stats;
 };
 
 struct ParallelResult {

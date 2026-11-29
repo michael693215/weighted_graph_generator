@@ -4,6 +4,18 @@
 #include <limits>
 #include <sys/resource.h>
 
+#ifdef __APPLE__
+#include <pthread/qos.h>
+#endif
+
+// Request high-performance (Super / P-core) scheduling on Apple Silicon.
+// No-op on non-Apple platforms.
+inline void request_high_perf_qos() noexcept {
+#ifdef __APPLE__
+    pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
+#endif
+}
+
 struct ResourceStats {
     double wall_ns = 0.0;
     double user_ns = 0.0;

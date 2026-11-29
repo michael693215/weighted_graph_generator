@@ -129,6 +129,9 @@ int main(int argc, char* argv[]) {
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
 #endif
 
+    // Ensure main thread requests Super (P-core) QoS on Apple Silicon
+    request_high_perf_qos();
+
     std::int64_t n = 500;
     std::int64_t w_max = 100;
     int k = 0;
@@ -226,9 +229,8 @@ int main(int argc, char* argv[]) {
         cfg.delta = delta;
         cfg.num_threads = num_threads;
 
-        const ResourceSnapshot cpu_start = capture_cpu_snapshot();
         ParallelResult par_res = compute_flood_field_parallel(g, cfg);
-        ResourceStats rstats = finalize_resource_stats(cpu_start, par_res.metrics.elapsed_ns);
+        const ResourceStats& rstats = par_res.metrics.resource_stats;
 
         std::uint64_t max_rss_bytes = rstats.peak_rss_bytes;
         std::uint64_t total_rss_bytes = rstats.peak_rss_bytes;
