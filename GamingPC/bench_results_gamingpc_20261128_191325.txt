@@ -1,0 +1,727 @@
+==========================================
+Mode             : FULL
+Host             : ElliotsGamingPC
+Date             : Sat Nov 28 19:13:25 EST 2026
+Kernel           : 6.18.33.2-microsoft-standard-WSL2
+Compiler         : g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+CPUs             : 12
+--- lscpu ---
+Model name:                              AMD Ryzen 5 7500X3D 6-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+L1d cache:                               192 KiB (6 instances)
+L1i cache:                               192 KiB (6 instances)
+L2 cache:                                6 MiB (6 instances)
+L3 cache:                                96 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-11
+Vulnerability L1tf:                      Not affected
+--- free -h ---
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       581Mi       6.9Gi       3.8Mi       275Mi       7.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+--- OpenMP Environment ---
+OMP_PLACES=cores
+OMP_PROC_BIND=spread
+OVERSUB_PASSIVE_WAIT=1 (applied when threads > 12)
+--- Benchmark Config ---
+MAX_W=100 K=0 OBS=0.25 SEEDS="42" DEFAULT_DELTA=1000 DEFAULT_THREADS=6
+SWEEP1_N=10000 SWEEP1_DELTAS="100 200 500 1000 1500 2000 3000 4000 5000"
+SWEEP2_NS="10000 20000" SWEEP2_THREADS="1 2 4 6 8 10 12 16 24 32 48 64"
+SWEEP3_NS="1000 2000 5000 10000 20000"
+==========================================
+
+########## SWEEP 1: DELTA SENSITIVITY ##########
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=100 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 100
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 4632 (light phases: 37137)
+Duration       : 1.45 s
+Peak RSS       : 612.51 MB
+CPU Load       : 6.00 eff. cores (99.93% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=200 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 200
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 2316 (light phases: 28145)
+Duration       : 1.40 s
+Peak RSS       : 612.41 MB
+CPU Load       : 5.99 eff. cores (99.79% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=500 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 500
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 927 (light phases: 21405)
+Duration       : 1.41 s
+Peak RSS       : 612.52 MB
+CPU Load       : 5.99 eff. cores (99.83% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18345)
+Duration       : 1.56 s
+Peak RSS       : 612.39 MB
+CPU Load       : 5.99 eff. cores (99.80% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1500 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1500
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 309 (light phases: 17284)
+Duration       : 1.67 s
+Peak RSS       : 612.49 MB
+CPU Load       : 6.00 eff. cores (99.94% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=2000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 2000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 232 (light phases: 16612)
+Duration       : 1.84 s
+Peak RSS       : 612.54 MB
+CPU Load       : 5.99 eff. cores (99.77% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=3000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 3000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 155 (light phases: 15944)
+Duration       : 2.10 s
+Peak RSS       : 612.36 MB
+CPU Load       : 6.00 eff. cores (99.98% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=4000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 4000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 116 (light phases: 15506)
+Duration       : 2.33 s
+Peak RSS       : 612.30 MB
+CPU Load       : 6.00 eff. cores (99.92% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=5000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 5000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 93 (light phases: 15254)
+Duration       : 2.60 s
+Peak RSS       : 612.51 MB
+CPU Load       : 5.99 eff. cores (99.80% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+########## SWEEP 2: THREAD SCALING ##########
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=1
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 1
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18370)
+Duration       : 5.72 s
+Peak RSS       : 612.41 MB
+CPU Load       : 1.00 eff. cores (99.99% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=2
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 2
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18343)
+Duration       : 3.50 s
+Peak RSS       : 612.64 MB
+CPU Load       : 2.00 eff. cores (99.95% of 2)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=4
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 4
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18323)
+Duration       : 2.00 s
+Peak RSS       : 612.52 MB
+CPU Load       : 4.00 eff. cores (99.98% of 4)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18337)
+Duration       : 1.58 s
+Peak RSS       : 612.28 MB
+CPU Load       : 6.00 eff. cores (99.94% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=8
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 8
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18340)
+Duration       : 1.28 s
+Peak RSS       : 612.45 MB
+CPU Load       : 7.98 eff. cores (99.81% of 8)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=10
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 10
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18329)
+Duration       : 1.13 s
+Peak RSS       : 612.39 MB
+CPU Load       : 9.96 eff. cores (99.58% of 10)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=12
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 12
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18339)
+Duration       : 1.11 s
+Peak RSS       : 612.39 MB
+CPU Load       : 11.96 eff. cores (99.63% of 12)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=16
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 16
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18338)
+Duration       : 8.27 s
+Peak RSS       : 612.40 MB
+CPU Load       : 2.19 eff. cores (13.67% of 16)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=24
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 24
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18339)
+Duration       : 11.54 s
+Peak RSS       : 612.43 MB
+CPU Load       : 2.00 eff. cores (8.33% of 24)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=32
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 32
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18339)
+Duration       : 14.62 s
+Peak RSS       : 612.48 MB
+CPU Load       : 1.88 eff. cores (5.88% of 32)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=48
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 48
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18339)
+Duration       : 20.87 s
+Peak RSS       : 612.76 MB
+CPU Load       : 1.77 eff. cores (3.68% of 48)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=64
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 64
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18334)
+Duration       : 27.00 s
+Peak RSS       : 612.79 MB
+CPU Load       : 1.69 eff. cores (2.65% of 64)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=1
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 1
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46661)
+Duration       : 25.55 s
+Peak RSS       : 2436.50 MB
+CPU Load       : 1.00 eff. cores (99.98% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=2
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 2
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46655)
+Duration       : 15.93 s
+Peak RSS       : 2436.68 MB
+CPU Load       : 2.00 eff. cores (99.99% of 2)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=4
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 4
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46647)
+Duration       : 8.83 s
+Peak RSS       : 2436.48 MB
+CPU Load       : 4.00 eff. cores (99.98% of 4)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46648)
+Duration       : 7.03 s
+Peak RSS       : 2436.27 MB
+CPU Load       : 6.00 eff. cores (99.93% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=8
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 8
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46643)
+Duration       : 5.58 s
+Peak RSS       : 2436.38 MB
+CPU Load       : 7.99 eff. cores (99.93% of 8)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=10
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 10
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46637)
+Duration       : 4.73 s
+Peak RSS       : 2436.43 MB
+CPU Load       : 9.99 eff. cores (99.94% of 10)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=12
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 12
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46648)
+Duration       : 4.45 s
+Peak RSS       : 2436.43 MB
+CPU Load       : 11.98 eff. cores (99.86% of 12)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=16
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 16
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46639)
+Duration       : 22.73 s
+Peak RSS       : 2436.39 MB
+CPU Load       : 2.71 eff. cores (16.92% of 16)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=24
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 24
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46643)
+Duration       : 30.58 s
+Peak RSS       : 2436.52 MB
+CPU Load       : 2.46 eff. cores (10.27% of 24)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=32
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 32
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46637)
+Duration       : 38.83 s
+Peak RSS       : 2436.48 MB
+CPU Load       : 2.24 eff. cores (6.99% of 32)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=48
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 48
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46639)
+Duration       : 54.73 s
+Peak RSS       : 2436.48 MB
+CPU Load       : 2.02 eff. cores (4.20% of 48)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: env OMP_WAIT_POLICY=PASSIVE ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=64
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 64
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46643)
+Duration       : 69.98 s
+Peak RSS       : 2436.74 MB
+CPU Load       : 1.89 eff. cores (2.95% of 64)
+Verification   : PASS (Bellman optimality + flow verified)
+
+########## SWEEP 3: ALGORITHM & SIZE SCALING ##########
+>>> CMD: ./driver 1000 100 0 0.25 42 --dijkstra
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dijkstra
+Grid size      : 1000 x 1000 (1000000 cells)
+Target cell    : 755155 (row 755, col 155)
+Obstacle ratio : 0.25
+Reachable cells: 744733 / 1000000
+Duration       : 70.24 ms
+Peak RSS       : 10.14 MB
+CPU Load       : 1.00 eff. cores (99.99% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 1000 100 0 0.25 42 --dial
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dial
+Grid size      : 1000 x 1000 (1000000 cells)
+Target cell    : 755155 (row 755, col 155)
+Obstacle ratio : 0.25
+Reachable cells: 744733 / 1000000
+Duration       : 19.25 ms
+Peak RSS       : 10.14 MB
+CPU Load       : 1.00 eff. cores (100.05% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 1000 100 0 0.25 42 --omp --delta=1000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1000
+Grid size      : 1000 x 1000 (1000000 cells)
+Target cell    : 755155 (row 755, col 155)
+Obstacle ratio : 0.25
+Reachable cells: 744733 / 1000000
+Bucket steps   : 58 (light phases: 2074)
+Duration       : 14.08 ms
+Peak RSS       : 10.62 MB
+CPU Load       : 5.89 eff. cores (98.20% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 2000 100 0 0.25 42 --dijkstra
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dijkstra
+Grid size      : 2000 x 2000 (4000000 cells)
+Target cell    : 3020622 (row 1510, col 622)
+Obstacle ratio : 0.25
+Reachable cells: 2981376 / 4000000
+Duration       : 304.17 ms
+Peak RSS       : 27.26 MB
+CPU Load       : 1.00 eff. cores (99.99% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 2000 100 0 0.25 42 --dial
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dial
+Grid size      : 2000 x 2000 (4000000 cells)
+Target cell    : 3020622 (row 1510, col 622)
+Obstacle ratio : 0.25
+Reachable cells: 2981376 / 4000000
+Duration       : 83.58 ms
+Peak RSS       : 27.26 MB
+CPU Load       : 0.95 eff. cores (95.35% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 2000 100 0 0.25 42 --omp --delta=1000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1000
+Grid size      : 2000 x 2000 (4000000 cells)
+Target cell    : 3020622 (row 1510, col 622)
+Obstacle ratio : 0.25
+Reachable cells: 2981376 / 4000000
+Bucket steps   : 103 (light phases: 3850)
+Duration       : 55.18 ms
+Peak RSS       : 28.77 MB
+CPU Load       : 5.89 eff. cores (98.20% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 5000 100 0 0.25 42 --dijkstra
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dijkstra
+Grid size      : 5000 x 5000 (25000000 cells)
+Target cell    : 18878888 (row 3775, col 3888)
+Obstacle ratio : 0.25
+Reachable cells: 18636275 / 25000000
+Duration       : 2.26 s
+Peak RSS       : 147.54 MB
+CPU Load       : 1.00 eff. cores (99.78% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 5000 100 0 0.25 42 --dial
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dial
+Grid size      : 5000 x 5000 (25000000 cells)
+Target cell    : 18878888 (row 3775, col 3888)
+Obstacle ratio : 0.25
+Reachable cells: 18636275 / 25000000
+Duration       : 662.36 ms
+Peak RSS       : 147.54 MB
+CPU Load       : 0.99 eff. cores (98.75% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 5000 100 0 0.25 42 --omp --delta=1000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1000
+Grid size      : 5000 x 5000 (25000000 cells)
+Target cell    : 18878888 (row 3775, col 3888)
+Obstacle ratio : 0.25
+Reachable cells: 18636275 / 25000000
+Bucket steps   : 270 (light phases: 10453)
+Duration       : 388.51 ms
+Peak RSS       : 156.43 MB
+CPU Load       : 5.95 eff. cores (99.12% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --dijkstra
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dijkstra
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Duration       : 10.55 s
+Peak RSS       : 576.76 MB
+CPU Load       : 1.00 eff. cores (99.83% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --dial
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dial
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Duration       : 3.03 s
+Peak RSS       : 576.86 MB
+CPU Load       : 1.00 eff. cores (100.00% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 10000 100 0 0.25 42 --omp --delta=1000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1000
+Grid size      : 10000 x 10000 (100000000 cells)
+Target cell    : 75515553 (row 7551, col 5553)
+Obstacle ratio : 0.25
+Reachable cells: 74540902 / 100000000
+Bucket steps   : 464 (light phases: 18339)
+Duration       : 1.57 s
+Peak RSS       : 612.29 MB
+CPU Load       : 5.99 eff. cores (99.81% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --dijkstra
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dijkstra
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Duration       : 47.76 s
+Peak RSS       : 2293.53 MB
+CPU Load       : 1.00 eff. cores (99.99% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --dial
+=== Flood Field Benchmark ===
+Algorithm      : Serial Dial
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Duration       : 15.14 s
+Peak RSS       : 2293.63 MB
+CPU Load       : 1.00 eff. cores (100.00% of 1)
+Verification   : PASS (Bellman optimality + flow verified)
+
+>>> CMD: ./driver 20000 100 0 0.25 42 --omp --delta=1000 --threads=6
+=== Flood Field Benchmark ===
+Algorithm      : OpenMP Delta-Stepping
+Workers        : 6
+Delta (bucket) : 1000
+Grid size      : 20000 x 20000 (400000000 cells)
+Target cell    : 302062213 (row 15103, col 2213)
+Obstacle ratio : 0.25
+Reachable cells: 298166602 / 400000000
+Bucket steps   : 1152 (light phases: 46648)
+Duration       : 7.05 s
+Peak RSS       : 2436.36 MB
+CPU Load       : 6.00 eff. cores (99.95% of 6)
+Verification   : PASS (Bellman optimality + flow verified)
+

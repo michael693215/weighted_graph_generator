@@ -160,6 +160,7 @@ ParallelResult run_openmp_delta_stepping(const Graph& g, const ParallelConfig& c
     std::uint64_t bucket_steps = 1;
     std::uint64_t light_phases = 1;
 
+    const ResourceSnapshot cpu_start = capture_cpu_snapshot();
     const auto t0 = std::chrono::steady_clock::now();
 
     std::uint32_t* cells_ptr = res.ff.cells.data();
@@ -518,6 +519,7 @@ ParallelResult run_openmp_delta_stepping(const Graph& g, const ParallelConfig& c
 
     const auto t1 = std::chrono::steady_clock::now();
     res.metrics.elapsed_ns = std::chrono::duration<double, std::nano>(t1 - t0).count();
+    res.metrics.rstats = finalize_resource_stats(cpu_start, res.metrics.elapsed_ns);
     res.metrics.bucket_steps = bucket_steps;
     res.metrics.light_phases = light_phases;
     res.metrics.reachable_cells = total_reachable;
@@ -584,6 +586,7 @@ ParallelResult run_mpi_delta_stepping(const Graph& g, const ParallelConfig& cfg)
     std::int64_t local_reachable = 0;
 
     MPI_Barrier(MPI_COMM_WORLD);
+    const ResourceSnapshot cpu_start = capture_cpu_snapshot();
     const auto t0 = std::chrono::steady_clock::now();
 
     const std::int64_t target = g.p.t;
@@ -848,6 +851,7 @@ ParallelResult run_mpi_delta_stepping(const Graph& g, const ParallelConfig& cfg)
 
     const auto t1 = std::chrono::steady_clock::now();
     res.metrics.elapsed_ns = std::chrono::duration<double, std::nano>(t1 - t0).count();
+    res.metrics.rstats = finalize_resource_stats(cpu_start, res.metrics.elapsed_ns);
     res.metrics.bucket_steps = bucket_steps;
     res.metrics.light_phases = light_phases;
     res.metrics.reachable_cells = res.ff.reachable_cells;
