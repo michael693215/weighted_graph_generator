@@ -2,6 +2,7 @@ CXX ?= g++
 MPICXX ?= mpicxx
 CXXFLAGS = -std=c++17 -O3
 SRCS = driver.cpp serial_dijkstra.cpp parallel_dijkstra.cpp graph.cpp game.cpp
+SWEEP = sweep.cpp serial_dijkstra.cpp parallel_dijkstra.cpp graph.cpp 
 TARGET = driver
 RAYLIB_FLAGS = -lraylib -pthread
 
@@ -19,5 +20,8 @@ all:
 mpi:
 	$(MPICXX) $(CXXFLAGS) $(OMP_FLAGS) -DUSE_MPI -o $(TARGET) $(SRCS)
 
+sweep: 
+	$(CXX) $(CXXFLAGS) $(OMP_FLAGS) -o sweep $(SWEEP)
+
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET) sweep

@@ -182,6 +182,12 @@ int main(int argc, char* argv[]) {
             gc.tick_hz = std::stoi(arg.substr(10));
         } else if (arg.rfind("--fps=", 0) == 0) {
             gc.fps_cap = std::stoi(arg.substr(6));
+        } else if (arg == "--async") {
+            gc.field_mode = FieldMode::ASYNC;
+        } else if (arg == "--sync-on-change") {
+            gc.field_mode = FieldMode::SYNC_ON_CHANGE;
+        } else if (arg == "--sync-every-frame") {
+            gc.field_mode = FieldMode::SYNC_EVERY_FRAME;
         // end game loop
         } else {
             pos_args.push_back(arg);
